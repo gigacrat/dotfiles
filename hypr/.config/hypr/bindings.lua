@@ -53,3 +53,18 @@ o.bind(
   "Move window to/from scratch",
   (os.getenv("HOME") or "") .. "/.config/hypr/scripts/toggle_scratch_window.sh " .. scratch
 )
+
+-- Walk the active workspace's windows in most-recently-used order while Alt
+-- is held; SHIFT walks from the least recently used end.
+-- Was: ALT+TAB "Focus on next window" + "Reveal active window on top",
+-- ALT+SHIFT+TAB "Reveal active window on top" + "Focus on previous window".
+local alt_tab = require("hypr.alt_tab")
+alt_tab.watch_alt()
+hl.unbind("ALT + TAB")
+hl.unbind("ALT + SHIFT + TAB")
+o.bind("ALT + TAB", "Focus previously used window", function()
+  alt_tab.step(1)
+end)
+o.bind("ALT + SHIFT + TAB", "Focus least recently used window", function()
+  alt_tab.step(-1)
+end)
