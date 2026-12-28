@@ -109,12 +109,25 @@ To use the theme there, download
 `themes` folder (Settings › Advanced shows it; create it if missing), then
 pick `nightscape` under Settings › Appearance › Theme.
 
-`settings.json` is not tracked; Tern rewrites it. To put the collapse toggle
-on Ctrl+Shift+H, add this under its `keybinds`:
+`settings.json` is not tracked; Tern rewrites it. To get the keybindings, add
+these under its `keybinds`, then run **Reload settings** from the command
+palette (Ctrl+Shift+P):
 
 ```json
-"ctrl+shift+h": "plugin.vertical-tabs.collapse"
+"ctrl+shift+h": "plugin.vertical-tabs.collapse",
+"ctrl+space>f>a": "palette",
+"ctrl+space>f>c": "show_commands",
+"ctrl+space>f>d": "goto_directory",
+"ctrl+space>f>f": "open_file",
+"ctrl+space>f>g": "search_project",
+"ctrl+space>f>h": "switch_host",
+"ctrl+space>f>p": "find_pane",
+"ctrl+space>f>s": "switch_session"
 ```
+
+Ctrl+Shift+H toggles the collapsed tab list. The `ctrl+space>f` tree opens
+finders: **a**ll, **c**ommands, **d**irectory, **f**iles, **g**rep the project,
+**h**osts, **p**anes and **s**essions.
 
 ### `tmux`
 
