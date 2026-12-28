@@ -56,6 +56,8 @@ ibus/
 *.bak
 *.bak.*
 *.old
+# omp locks config.yml next to the symlink's target, i.e. in this repo.
+omp/.omp/agent/*.lock
 Cache/
 CachedData/
 
