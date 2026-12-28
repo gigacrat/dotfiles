@@ -10,7 +10,11 @@
 
 :root {
 	/* interface */
+	--bg-1: #010a14; /* text fields */
 	--bg-2: #030a11; /* window chrome: the dark behind --tv-bg */
+	--bg-4: #021929; /* cards: code, tool output, tables */
+	--bg-5: #022439; /* raised and hovered cards */
+	--bg-6: #022439; /* opaque popovers and sheets */
 	--ink: #dae7f1;
 	--t1: #dae7f1;
 	--t2: #c2d4e2;
@@ -118,4 +122,9 @@
 }
 #sidebar .nav-row.on {
 	color: var(--accent);
+}
+
+/* Your messages in omp's chat; Tern fills them with a gray wash. */
+.sf-card[data-role='omp.user'] > .sf-card-body {
+	background: var(--bg-5);
 }
