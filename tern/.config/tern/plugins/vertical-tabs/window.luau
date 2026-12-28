@@ -11,18 +11,27 @@ local STATES = {
 	{ "waiting", "--warn" },
 }
 
--- A bar on the left edge of a tab row that has a coding agent in any pane,
--- colored by the agent's status. The bar makes the agent icon's own status
--- mark redundant; other programs keep theirs.
-local function agent_css(): string
+-- The status bar on the left edge of a tab row, without its color.
+local BAR = "content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px;"
+
+local function agent_selector(): string
 	local keys: { string } = {}
 	for _, program in AGENTS do
 		table.insert(keys, `[data-program='{program}']`)
 	end
-	local agent = `.tn-dk-c:is({table.concat(keys, ", ")})`
+	return `.tn-dk-c:is({table.concat(keys, ", ")})`
+end
+
+local AGENT = agent_selector()
+
+-- A bar on a tab row that has a coding agent in any pane, colored by the
+-- agent's status. The bar makes the agent icon's own status mark redundant;
+-- other programs keep theirs.
+local function agent_css(): string
+	local agent = AGENT
 	-- Built up in order: the later state rules override the earlier ones.
 	local rules = {
-		`{ROW}:has({agent})::before \{ content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--agent-bar, var(--accent)); }`,
+		`{ROW}:has({agent})::before \{ {BAR} background: var(--agent-bar, var(--accent)); }`,
 		`{ROW} {agent}::after \{ display: none; }`,
 	}
 	for _, state in STATES do
@@ -79,6 +88,36 @@ tern.timer(0, function(cx)
 		update(cx)
 	end
 end)
+
+-- A grey bar on a tab row with a hibernated pane, unless an agent in another
+-- of its panes has a status to show. A hibernated pane's icon reads as a
+-- shell's, and neither events nor the plugin API report hibernation, so the
+-- daemon is polled. `tern inspect` lists the panes of every window on this
+-- machine; panes on remote hosts aren't covered.
+local POLL_MS = 3000
+local installed_hibernated = ""
+
+local function poll_hibernated()
+	tern.process.run({ "tern", "inspect", "--json" }, { timeout_ms = 2000 }, function(result)
+		if result.status == 0 then
+			local rules: { string } = {}
+			for _, pane in tern.json.decode(result.stdout).panes do
+				if pane.hibernated then
+					local id = string.format("%.0f", pane.pane)
+					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: #6e7681; }`)
+				end
+			end
+			local source = table.concat(rules, "\n")
+			if source ~= installed_hibernated then
+				installed_hibernated = source
+				tern.css("hibernated", source)
+			end
+		end
+		tern.timer(POLL_MS, poll_hibernated)
+	end)
+end
+
+poll_hibernated()
 
 -- Collapsed mode: the tab list shrinks to a rail of icons. The rules live in
 -- a sheet that is installed only while collapsed, since a style sheet can't
