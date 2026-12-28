@@ -1,0 +1,54 @@
+modelRoles:
+  default: anthropic/claude-sonnet-5-6:medium
+  smol: anthropic/claude-haiku-5-5:medium
+  slow: anthropic/claude-opus-5-6:medium
+  plan: anthropic/claude-opus-5-6:high
+  commit: anthropic/claude-haiku-5-5:medium
+  judge: typesafe/jev-latest
+  vision: anthropic/claude-opus-5-6
+  advisor: openai-codex/gpt-6.2-sol:medium
+symbolPreset: nerd
+composer:
+  shape: band
+theme:
+  dark: titanium
+setupVersion: 3
+tools:
+  approvalMode: yolo
+cycleOrder:
+  - default
+  - slow
+memory:
+  backend: mnemopi
+mnemopi:
+  scoping: per-project
+  recallRelevance: auto
+prewalk:
+  auto: escalate
+  from: "@slow"
+  autoTarget: "@initial"
+autolearn:
+  enabled: false
+retry:
+  fallbackChains:
+    smol:
+      - github-copilot/gpt-6-luna
+    default:
+      - openai-codex/gpt-6.1-terra
+    slow:
+      - openai-codex/gpt-6.3-astra
+    plan:
+      - openai-codex/gpt-6.3-astra
+    commit:
+      - github-copilot/gpt-6-luna
+    vision:
+      - openai-codex/gpt-6.3-astra
+    advisor:
+      - github-copilot/gpt-6.1-terra:medium
+tui:
+  vimMode: true
+  vimModeDisplay: icon
+dev:
+  autoqaConsent: granted
+update:
+  auto: true

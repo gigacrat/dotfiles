@@ -84,6 +84,16 @@ arrive on their own. After an Omarchy upgrade, compare and merge by hand:
 diff /usr/share/omarchy/config/hypr/hyprland.lua hypr/.config/hypr/hyprland.lua
 ```
 
+### `omp`
+
+| File | Why it's tracked |
+|------|------------------|
+| `.omp/agent/config.yml` | Model roles, fallback chains, advisor model, auto-prewalk and interface settings |
+
+omp saves settings changes through the symlink, so they show up here as a
+plain `git diff`. `~/.omp/agent` also holds credentials, session history and
+caches, so never add the whole directory.
+
 ### `starship`
 
 | File | Why it's tracked |
