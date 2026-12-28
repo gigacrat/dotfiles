@@ -95,6 +95,7 @@ diff /usr/share/omarchy/config/hypr/hyprland.lua hypr/.config/hypr/hyprland.lua
 | File | Why it's tracked |
 |------|------------------|
 | `.config/tern/plugins/vertical-tabs/` | Tern plugin: wider three-line vertical tab rows showing the directory, agent status bars, and a collapse toggle |
+| `.config/tern/themes/nightscape.css` | Tern theme matching the Nightscape system theme |
 
 A machine that doesn't use Stow, such as Windows, can install the plugin
 straight from this repo (needs Git). Add `--force` to update it:
@@ -102,6 +103,11 @@ straight from this repo (needs Git). Add `--force` to update it:
 ```bash
 tern plugin install github.com/gigacrat/dotfiles/tern/.config/tern/plugins/vertical-tabs
 ```
+
+To use the theme there, download
+[`nightscape.css`](tern/.config/tern/themes/nightscape.css) into Tern's
+`themes` folder (Settings › Advanced shows it; create it if missing), then
+pick `nightscape` under Settings › Appearance › Theme.
 
 `settings.json` is not tracked; Tern rewrites it. To put the collapse toggle
 on Ctrl+Shift+H, add this under its `keybinds`:

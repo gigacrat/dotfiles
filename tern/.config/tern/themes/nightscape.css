@@ -1,0 +1,109 @@
+/*
+ * Nightscape — matches the omarchy-nightscape-theme system theme
+ * (see ~/Projects/omarchy-nightscape-theme/colors.toml)
+ *
+ * No @import and no `color-scheme` declaration: a Tern CSS theme is dark
+ * by default under those conditions (per the themes guide), and setting
+ * `color-scheme` here currently crashes Tern at boot — see
+ * `register_property for -stencil-progress after the property table froze`.
+ */
+
+:root {
+	/* interface */
+	--page: #01111d; /* matches --tv-bg so window chrome has no seam against the terminal */
+	--ink: #dae7f1;
+	--t1: #dae7f1;
+	--t2: #c2d4e2;
+	--t3: #4e7c9d;
+	--t4: #2a6286;
+
+	--accent: #00aeff;
+	--ok: #00c27f;
+	--bad: #f97378;
+	--warn: #d89500;
+	--live: #b488fa; /* violet */
+
+	/* terminal */
+	--tv-bg: #01111d;
+	--tv-fg: #dae7f1;
+	--tv-cur: #00aeff;
+	--tv-cur-ink: #00050b;
+
+	--ansi0: #010a14;
+	--ansi1: #f97378;
+	--ansi2: #00c27f;
+	--ansi3: #d89500;
+	--ansi4: #4974ff;
+	--ansi5: #e576c3;
+	--ansi6: #00aeff;
+	--ansi7: #c2d4e2;
+	--ansi8: #4e7c9d;
+	--ansi9: #ffadac;
+	--ansi10: #8cdab1;
+	--ansi11: #e7bf7c;
+	--ansi12: #7c9bff;
+	--ansi13: #f1aeda;
+	--ansi14: #8acfff;
+	--ansi15: #f0f8fe;
+
+	/* omp chat tokens */
+	--omp-accent: #00aeff;
+	--omp-success: #00c27f;
+	--omp-warning: #d89500;
+	--omp-error: #f97378;
+	--omp-muted: #4e7c9d;
+	--omp-dim: #2a6286;
+
+	--omp-mdHeading: #b488fa;
+	--omp-mdLink: #00aeff;
+	--omp-mdLinkUrl: #4e7c9d;
+	--omp-mdCode: #00c1a7;
+	--omp-mdQuote: #4e7c9d;
+	--omp-mdQuoteBorder: #2a6286;
+	--omp-mdListBullet: #2a6286;
+	--omp-mdHr: #2a6286;
+
+	--omp-syntaxKeyword: #b488fa;
+	--omp-syntaxFunction: #7c9bff;
+	--omp-syntaxString: #00c27f;
+	--omp-syntaxNumber: #f38034;
+	--omp-syntaxConstant: #e7bf7c;
+	--omp-syntaxComment: #4e7c9d;
+	--omp-syntaxType: #00aeff;
+	--omp-syntaxProperty: #c2d4e2;
+	--omp-syntaxVariable: #dae7f1;
+	--omp-syntaxOperator: #e576c3;
+	--omp-syntaxTag: #f97378;
+	--omp-syntaxEscape: #8cdab1;
+	--omp-syntaxDoc: #00c1a7;
+	--omp-syntaxMacro: #e576c3;
+	--omp-syntaxPunct: #c2d4e2;
+
+	--omp-toolTitle: #00aeff;
+	--omp-toolDiffAdded: #00c27f;
+	--omp-toolDiffRemoved: #f97378;
+	--omp-thinkingText: #4e7c9d;
+	--omp-statusLineModel: #b488fa;
+	--omp-statusLinePath: #4974ff;
+
+	/* highlighted code (code/diff/md blocks) */
+	--tk-comment: #4e7c9d;
+	--tk-doc: #00c1a7;
+	--tk-keyword: #b488fa;
+	--tk-function: #7c9bff;
+	--tk-macro: #e576c3;
+	--tk-variable: #dae7f1;
+	--tk-property: #c2d4e2;
+	--tk-string: #00c27f;
+	--tk-escape: #8cdab1;
+	--tk-number: #f38034;
+	--tk-constant: #e7bf7c;
+	--tk-type: #00aeff;
+	--tk-tag: #f97378;
+	--tk-heading: #b488fa;
+	--tk-link: #8acfff;
+	--tk-operator: #e576c3;
+	--tk-punct: #c2d4e2;
+	--tk-inserted: #00c27f;
+	--tk-deleted: #f97378;
+}
