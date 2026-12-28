@@ -1,41 +1,37 @@
--- Gives each tab row three fixed lines: the title on up to two, then the
--- tab's directory. The title comes from the tab_title formatter; the
--- directory is a ::after of the row's label, generated as CSS for the pane
--- whose icon the row shows (`[data-pane]`), so the style sheet can set it in
--- a smaller, secondary-colored type. Both are cut at the row's edge.
---
--- The tab list's text is monospace, so WIDTH, the characters that fit on a
--- line, follows from `--vt-w` in vertical-tabs.css (26 at 320px with 36px icons) and the UI
--- font size.
-local WIDTH = 26
+local ROW = "html.tabs-v #sidebar .tn-vt .nav-row"
 
-local function cut(s: string, n: number): (string, string)
-	local len = utf8.len(s) or #s
-	if len <= n then
-		return s, ""
+-- `data-program` is Tern's own key for coding agents.
+local AGENTS = { "claude", "codex", "omp", "hermes", "gemini", "copilot", "cursor-agent", "opencode", "agent" }
+-- `data-st` of a pane's icon and the color of its bar. With several agents in
+-- a tab, the later entry wins.
+local STATES = {
+	{ "done", "--ok" },
+	{ "working", "--live" },
+	{ "failed", "--bad" },
+	{ "waiting", "--warn" },
+}
+
+-- A bar on the left edge of a tab row that has a coding agent in any pane,
+-- colored by the agent's status. The bar makes the agent icon's own status
+-- mark redundant; other programs keep theirs.
+local function agent_css(): string
+	local keys: { string } = {}
+	for _, program in AGENTS do
+		table.insert(keys, `[data-program='{program}']`)
 	end
-	local at = utf8.offset(s, n + 1) or (#s + 1)
-	return string.sub(s, 1, at - 1), string.sub(s, at)
+	local agent = `.tn-dk-c:is({table.concat(keys, ", ")})`
+	-- Built up in order: the later state rules override the earlier ones.
+	local rules = {
+		`{ROW}:has({agent})::before \{ content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--agent-bar, var(--accent)); }`,
+		`{ROW} {agent}::after \{ display: none; }`,
+	}
+	for _, state in STATES do
+		table.insert(rules, `{ROW}:has({agent}[data-st='{state[1]}']) \{ --agent-bar: var({state[2]}); }`)
+	end
+	return table.concat(rules, "\n")
 end
 
--- Breaks at the last space within WIDTH when there is one, else mid-word.
-local function wrap(title: string): (string, string)
-	local head, rest = cut(title, WIDTH)
-	if rest == "" then
-		return head, ""
-	end
-	local space = string.find(head, " [^ ]*$")
-	if space and space > 1 and string.sub(rest, 1, 1) ~= " " then
-		rest = string.sub(head, space + 1) .. rest
-		head = string.sub(head, 1, space - 1)
-	end
-	rest = string.gsub(rest, "^ +", "")
-	local line2, over = cut(rest, WIDTH)
-	if over ~= "" then
-		line2 = cut(line2, WIDTH - 1) .. "…"
-	end
-	return head, line2
-end
+tern.css("agents", agent_css())
 
 local function home_relative(cwd: string): string
 	local home = tern.getenv("HOME") or tern.getenv("USERPROFILE")
@@ -48,47 +44,30 @@ local function home_relative(cwd: string): string
 	return cwd
 end
 
-tern.chrome.tab_title(function(tab)
-	if tab.cwd == "" then
-		return nil
-	end
-	local title = tab.name or tab.title
-	if title == "" then
-		title = tab.program
-	end
-	local line1, line2 = wrap((string.gsub(title, "%s+", " ")))
-	return line1 .. "\n" .. line2
-end)
+-- Title events arrive many times a second from a busy agent; the sheet is
+-- replaced only when a directory line changes, hence the remembered source.
+local installed = ""
 
--- A tab describes its focused pane; the pane with the same directory,
--- program and title is that pane (another with all three equal shows the
--- same directory anyway).
+-- Puts each tab's directory under its title. A row is found by the icon of
+-- the tab's focused pane (`[data-pane]`).
 local function update(cx: WindowCx)
-	local panes = cx.session:panes()
-	local seen: { [number]: boolean } = {}
 	local rules: { string } = {}
 	for _, tab in cx.session:tabs() do
 		if tab.cwd ~= "" then
-			for _, pane in panes do
-				if pane.cwd == tab.cwd and pane.program == tab.program and pane.title == tab.title and not seen[pane.pane] then
-					seen[pane.pane] = true
-					local text = string.gsub(home_relative(tab.cwd), '[\\"]', "\\%0")
-					table.insert(
-						rules,
-						string.format(
-							"html.tabs-v #sidebar .tn-vt .nav-row:has(.tn-dk-c[data-pane='%d']) .lbl::after { content: \"\\A %s\"; }",
-							pane.pane,
-							text
-						)
-					)
-				end
-			end
+			local text = string.gsub(home_relative(tab.cwd), '[\\"]', "\\%0")
+			table.insert(rules, `{ROW}:has(.tn-dk-c[data-pane='{tab.pane}']) .vtx::after \{ content: "{text}"; }`)
 		end
 	end
-	tern.css("cwd", table.concat(rules, "\n"))
+	local source = table.concat(rules, "\n")
+	if source ~= installed then
+		installed = source
+		tern.css("cwd", source)
+	end
 end
 
 tern.on("window_start", update)
+-- `title` also covers tabs that arrive from the daemon, which fire no
+-- `tab_created`.
 for _, event in { "focus", "pane_created", "pane_closed", "tab_created", "tab_closed", "cwd", "title" } do
 	tern.on(event, function(_ev, cx)
 		update(cx)
@@ -107,11 +86,11 @@ end)
 -- restarts.
 local COLLAPSED_CSS = [=[
 html.tabs-v { --vt-w: 68px; }
-html.tabs-v #sidebar .tn-vt .nav-row .lbl,
-html.tabs-v #sidebar .tn-vt .nav-row .tn-tx,
+html.tabs-v #sidebar .tn-vt .nav-row > :not(.tn-dk),
 html.tabs-v #sidebar .tn-vt .nav-head,
 html.tabs-v #sidebar .tn-vt-find,
 html.tabs-v #tabbar .tn-session-tab .nm,
+html.tabs-v #tabbar .tn-peers,
 html.tabs-v #tabbar .tb-files,
 html.tabs-v #tabbar .tb-set,
 html.tabs-v #tabbar .tn-ib-badge {
@@ -120,7 +99,18 @@ html.tabs-v #tabbar .tn-ib-badge {
 html.tabs-v #sidebar .tn-vt .nav-row {
 	height: 52px;
 	padding: 0;
+	gap: 0;
 	justify-content: center;
+}
+/* The session switcher and new-tab button share the rail's width; the account
+   avatar, hidden above, leaves no room for a third. */
+html.tabs-v #tabbar .tb-in {
+	justify-content: center;
+	gap: 4px;
+}
+html.tabs-v #tabbar .tb-in > :is(.tn-session-tab, .tb-add) {
+	flex: none;
+	margin: 0;
 }
 ]=]
 
