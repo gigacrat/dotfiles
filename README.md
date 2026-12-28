@@ -89,6 +89,7 @@ diff /usr/share/omarchy/config/hypr/hyprland.lua hypr/.config/hypr/hyprland.lua
 | File | Why it's tracked |
 |------|------------------|
 | `.omp/agent/config.yml` | Model roles, fallback chains, advisor model, auto-prewalk and interface settings |
+| `.omp/agent/RULES.md` | Coding style and commit message rules; unlike `AGENTS.md`, omp's task subagents receive it |
 
 omp saves settings changes through the symlink, so they show up here as a
 plain `git diff`. `~/.omp/agent` also holds credentials, session history and
