@@ -132,12 +132,17 @@ palette (Ctrl+Shift+P):
 "ctrl+space>f>g": "search_project",
 "ctrl+space>f>h": "switch_host",
 "ctrl+space>f>p": "find_pane",
-"ctrl+space>f>s": "switch_session"
+"ctrl+space>f>s": "switch_session",
+"ctrl+space>h": "focus_pane:left",
+"ctrl+space>j": "focus_pane:down",
+"ctrl+space>k": "focus_pane:up",
+"ctrl+space>l": "focus_pane:right"
 ```
 
 Ctrl+Shift+H toggles the collapsed tab list. The `ctrl+space>f` tree opens
 finders: **a**ll, **c**ommands, **d**irectory, **f**iles, **g**rep the project,
-**h**osts, **p**anes and **s**essions.
+**h**osts, **p**anes and **s**essions. `ctrl+space` then `h`, `j`, `k` or `l`
+moves focus between blocks.
 
 ### `tmux`
 
