@@ -90,6 +90,26 @@ diff /usr/share/omarchy/config/hypr/hyprland.lua hypr/.config/hypr/hyprland.lua
 |------|------------------|
 | `.config/starship.toml` | Prompt symbol `◆` in yellow instead of Omarchy's bold cyan `❯`; error symbol `✗` in bold red instead of bold cyan |
 
+### `tern`
+
+| File | Why it's tracked |
+|------|------------------|
+| `.config/tern/plugins/vertical-tabs/` | Tern plugin: wider three-line vertical tab rows showing the directory, agent status bars, and a collapse toggle |
+
+A machine that doesn't use Stow, such as Windows, can install the plugin
+straight from this repo (needs Git). Add `--force` to update it:
+
+```bash
+tern plugin install github.com/gigacrat/dotfiles/tern/.config/tern/plugins/vertical-tabs
+```
+
+`settings.json` is not tracked; Tern rewrites it. To put the collapse toggle
+on Ctrl+Shift+H, add this under its `keybinds`:
+
+```json
+"ctrl+shift+h": "plugin.vertical-tabs.collapse"
+```
+
 ### `tmux`
 
 | File | Why it's tracked |

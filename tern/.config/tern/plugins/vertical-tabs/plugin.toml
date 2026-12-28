@@ -1,0 +1,7 @@
+schema = 1
+id = "vertical-tabs"
+name = "Vertical tabs"
+version = "0.1.0"
+description = "Wider, three-line vertical tab rows with agent status bars and a collapse toggle."
+window = "window.luau"
+styles = ["vertical-tabs.css"]
