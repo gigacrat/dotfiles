@@ -52,16 +52,16 @@ location at the same text.
 
 | Path | Read by |
 |------|---------|
-| `.agents/AGENTS.md` | the source file; also read by tools following the `.agents` convention |
-| `.claude/CLAUDE.md` | Claude Code, and omp (with `claude` in `enabledProviders`) |
+| `.agents/AGENTS.md` | the source file; also read by omp and other tools following the `.agents` convention |
+| `.claude/CLAUDE.md` | Claude Code |
 | `.codex/AGENTS.md` | Codex |
 | `.config/opencode/AGENTS.md` | OpenCode |
 | `.gemini/GEMINI.md` | Gemini CLI |
 
-omp keeps a single user-level context file, picks `.claude/CLAUDE.md` over
-`.agents/AGENTS.md`, and drops any file named `AGENTS.md` from what its task
-subagents receive. Loading through the `CLAUDE.md` name is what keeps these
-instructions visible to omp's subagents.
+omp loads a single user-level context file and never reads `~/.claude`. A
+`~/.omp/agent/AGENTS.md`, if present, takes priority over `.agents/AGENTS.md`.
+omp's task subagents don't receive files named `AGENTS.md`, so they don't see
+these instructions; rules they must follow belong in `~/.omp/agent/RULES.md`.
 
 ### `hypr`
 
