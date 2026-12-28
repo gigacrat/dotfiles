@@ -46,22 +46,23 @@ whatever is in the target.
 ### `agents`
 
 Global instructions for coding agents, kept in one file:
-`.agents/AGENTS.md`. Every other path below is a relative symlink to it
-inside this repo, so a single `stow agents` points each tool's expected
-location at the same text.
+`omp/.omp/agent/RULES.md`. `.agents/AGENTS.md` is a relative symlink to it, and
+every other path below is a relative symlink to `.agents/AGENTS.md`, so a
+single `stow agents` points each tool's expected location at the same text.
 
 | Path | Read by |
 |------|---------|
-| `.agents/AGENTS.md` | the source file; also read by omp and other tools following the `.agents` convention |
+| `.agents/AGENTS.md` | tools following the `.agents` convention |
 | `.claude/CLAUDE.md` | Claude Code |
 | `.codex/AGENTS.md` | Codex |
 | `.config/opencode/AGENTS.md` | OpenCode |
 | `.gemini/GEMINI.md` | Gemini CLI |
 
-omp loads a single user-level context file and never reads `~/.claude`. A
-`~/.omp/agent/AGENTS.md`, if present, takes priority over `.agents/AGENTS.md`.
-omp's task subagents don't receive files named `AGENTS.md`, so they don't see
-these instructions; rules they must follow belong in `~/.omp/agent/RULES.md`.
+omp reads `RULES.md` itself, from the `omp` package. When a user-level
+`AGENTS.md` has the same text, omp keeps that copy and drops `RULES.md`, whose
+rules it would otherwise treat as always-apply. `disabledExtensions` in its
+`config.yml` turns off user-level `AGENTS.md` files to prevent that.
+Project-level `AGENTS.md` files still load.
 
 ### `hypr`
 
@@ -89,7 +90,7 @@ diff /usr/share/omarchy/config/hypr/hyprland.lua hypr/.config/hypr/hyprland.lua
 | File | Why it's tracked |
 |------|------------------|
 | `.omp/agent/config.yml` | Model roles, fallback chains, advisor model, auto-prewalk and interface settings |
-| `.omp/agent/RULES.md` | Coding style and commit message rules; unlike `AGENTS.md`, omp's task subagents receive it |
+| `.omp/agent/RULES.md` | Global instructions for every coding agent (see `agents`): coding style, git workflow and commit messages. omp's task subagents receive this file but not `AGENTS.md` |
 
 omp saves settings changes through the symlink, so they show up here as a
 plain `git diff`. `~/.omp/agent` also holds credentials, session history and

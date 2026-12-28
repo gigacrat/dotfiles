@@ -34,14 +34,32 @@ conflict, and refactor existing code only when asked.
 
 - Every exception to the immutability and state machine rules gets a rationale
   comment. One comment covers a whole loop; do not annotate each mutation.
-- Otherwise, comment only non-obvious facts about the system or API. Never
-  describe removed or earlier approaches.
+- Otherwise, comment only non-obvious facts about the system or API that a
+  reader could not infer from general principles, e.g. "window.active also
+  fires for Hyprland's own internal focus changes".
+- Never describe removed or earlier approaches, even framed as design
+  tradeoffs; git history covers them.
 
 ## Design
 
 - Prefer the design with the fewest edge cases, and say plainly what it gives
   up.
 - Keep details true only of this machine out of committed files.
+
+# Git workflow
+
+- Commit only when I ask. "Commit" means commit only; push only when I ask for
+  a push.
+- Commit directly to the checked-out branch, including `main`/`master`. Do not
+  create a branch unless I ask.
+- Exception: before committing to a repo's default branch, check `git log` for
+  authors other than `gigacrat <gigacrat@proton.me>` and check for open PRs. If
+  either exists, ask first.
+- Never amend, rebase or force-push commits that are already pushed unless I
+  ask.
+- One logical change per commit; split unrelated changes into separate commits.
+- Stage only the files and hunks that belong to the change. Leave other
+  working-tree changes unstaged and tell me about them.
 
 # Commit messages
 
@@ -55,11 +73,10 @@ conflict, and refactor existing code only when asked.
   or both.
 - Scope is the package or top-level directory; omit it when the change spans
   the repo.
-- Subject: at most 50 characters including type and scope, never over 72.
-  Imperative mood, lowercase after the colon, no trailing period.
+- Subject: at most 50 characters including type and scope. Exceed 50 only when
+  no accurate shorter wording exists; never exceed 72. Imperative mood,
+  lowercase after the colon, no trailing period.
 - Body: blank line after the subject, wrapped at 72 characters, explaining why.
   Omit it when the subject says everything.
 - American English spelling.
 - No AI attribution or `Co-Authored-By` trailers for AI tools.
-- One logical change per commit; stage only the files and hunks that belong to
-  it.

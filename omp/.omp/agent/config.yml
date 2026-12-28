@@ -52,3 +52,5 @@ dev:
   autoqaConsent: granted
 update:
   auto: true
+disabledExtensions:
+  - context-file:user:AGENTS.md
