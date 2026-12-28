@@ -107,3 +107,15 @@
 	--tk-inserted: #00c27f;
 	--tk-deleted: #f97378;
 }
+
+/* Tab titles sit a step below the terminal's text so they don't compete with
+   it; the open tab takes the accent. */
+#sidebar .nav-row {
+	color: #98b5cb;
+}
+#sidebar .nav-row:hover {
+	color: var(--t2);
+}
+#sidebar .nav-row.on {
+	color: var(--accent);
+}
