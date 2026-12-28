@@ -10,7 +10,7 @@
 
 :root {
 	/* interface */
-	--bg-2: #101622; /* window chrome: a muted slate, set apart from --tv-bg */
+	--bg-2: #030a11; /* window chrome: the dark behind --tv-bg */
 	--ink: #dae7f1;
 	--t1: #dae7f1;
 	--t2: #c2d4e2;
