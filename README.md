@@ -1,6 +1,7 @@
 # dotfiles
 
-GNU Stow packages for an Omarchy Linux (Quattro / 4.x) system.
+GNU Stow packages for an Omarchy Linux (Quattro / 4.x) system. The `omp` and
+`tern` packages can also seed a [Windows](#windows) machine.
 
 ## Setup
 
@@ -40,6 +41,24 @@ symlink in `~/.config/hypr` until you run `stow -R`.
 Use `stow --adopt <package>` only when the live files are already known to be
 byte-identical to the package copies; it overwrites package contents with
 whatever is in the target.
+
+## Windows
+
+Install Git, a JetBrainsMono Nerd Font, Tern and omp. Then copy the configs as
+a starting point:
+
+```powershell
+git clone https://github.com/gigacrat/dotfiles.git $HOME\Projects\dotfiles
+cd $HOME\Projects\dotfiles
+mkdir -Force $HOME\.omp\agent, $env:APPDATA\Tern
+Copy-Item -Recurse -Force omp\.omp\agent\* $HOME\.omp\agent
+Copy-Item -Recurse -Force tern\.config\tern\* $env:APPDATA\Tern
+```
+
+The copies are independent of the repo, so the Windows configs can differ.
+Copying again overwrites any changes made there.
+
+Sign in to omp's providers with `/login`; credentials are not in this repo.
 
 ## Packages
 
@@ -108,37 +127,17 @@ caches, so never add the whole directory.
 |------|------------------|
 | `.config/tern/plugins/vertical-tabs/` | Tern plugin: wider three-line vertical tab rows showing the directory, agent status bars, and a collapse toggle |
 | `.config/tern/themes/nightscape.css` | Tern theme matching the Nightscape system theme |
+| `.config/tern/settings.json` | Appearance, fonts and keybindings. Copied, not stowed |
 
-A machine that doesn't use Stow, such as Windows, can install the plugin
-straight from this repo (needs Git). Add `--force` to update it:
+Tern saves settings by replacing `settings.json`, which turns a symlink into a
+regular file, so Stow ignores it. Copy it by hand, then run **Reload settings**
+from the command palette (Ctrl+Shift+P):
 
 ```bash
-tern plugin install github.com/gigacrat/dotfiles/tern/.config/tern/plugins/vertical-tabs
-```
-
-To use the theme there, download
-[`nightscape.css`](tern/.config/tern/themes/nightscape.css) into Tern's
-`themes` folder (Settings › Advanced shows it; create it if missing), then
-pick `nightscape` under Settings › Appearance › Theme.
-
-`settings.json` is not tracked; Tern rewrites it. To get the keybindings, add
-these under its `keybinds`, then run **Reload settings** from the command
-palette (Ctrl+Shift+P):
-
-```json
-"ctrl+shift+h": "plugin.vertical-tabs.collapse",
-"ctrl+space>f>a": "palette",
-"ctrl+space>f>c": "show_commands",
-"ctrl+space>f>d": "goto_directory",
-"ctrl+space>f>f": "open_file",
-"ctrl+space>f>g": "search_project",
-"ctrl+space>f>h": "switch_host",
-"ctrl+space>f>p": "find_pane",
-"ctrl+space>f>s": "switch_session",
-"ctrl+space>h": "focus_pane:left",
-"ctrl+space>j": "focus_pane:down",
-"ctrl+space>k": "focus_pane:up",
-"ctrl+space>l": "focus_pane:right"
+# repo to machine
+cp tern/.config/tern/settings.json ~/.config/tern/
+# machine to repo, after changing settings in Tern
+cp ~/.config/tern/settings.json tern/.config/tern/
 ```
 
 Ctrl+Shift+H toggles the collapsed tab list. The `ctrl+space>f` tree opens

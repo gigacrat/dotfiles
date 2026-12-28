@@ -1,0 +1,42 @@
+{
+  "theme": "System",
+  "theme_dark": "nightscape",
+  "scroll_speed": 300,
+  "link_target": "Browser",
+  "layout": "Rail",
+  "font_size": 11,
+  "ui_font_size": 11,
+  "font_family": "JetBrains Mono NerdFont",
+  "font_family_bold": "JetBrains Mono NerdFont Bold",
+  "font_family_italic": "JetBrains Mono NerdFont Italic",
+  "font_family_bold_italic": "JetBrains Mono NerdFont BoldItalic",
+  "ui_font": "JetBrains Mono NerdFont",
+  "code_font": "JetBrains Mono NerdFont",
+  "tabs": "Vertical",
+  "material": "Glass",
+  "density": "Islands",
+  "surface_md_colors": "Theme",
+  "new_tabs": "Home",
+  "tray_icon": false,
+  "agents": {
+    "auto_acp": false,
+    "notify_needs_attention": false
+  },
+  "keybinds": {
+    "ctrl+shift+h": "plugin.vertical-tabs.collapse",
+    "ctrl+space>f>a": "palette",
+    "ctrl+space>f>c": "show_commands",
+    "ctrl+space>f>d": "goto_directory",
+    "ctrl+space>f>f": "open_file",
+    "ctrl+space>f>g": "search_project",
+    "ctrl+space>f>h": "switch_host",
+    "ctrl+space>f>p": "find_pane",
+    "ctrl+space>f>s": "switch_session",
+    "ctrl+space>h": "focus_pane:left",
+    "ctrl+space>j": "focus_pane:down",
+    "ctrl+space>k": "focus_pane:up",
+    "ctrl+space>l": "focus_pane:right"
+  },
+  "keymap": "tmux",
+  "keymap_prefix": "ctrl+space"
+}
