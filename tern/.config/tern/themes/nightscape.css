@@ -124,7 +124,18 @@
 	color: var(--accent);
 }
 
+/* Tern fills these with a gray wash. */
+#sidebar .tn-vt-find {
+	background: var(--tv-bg);
+}
+.md code.copyable {
+	background: var(--bg-5);
+}
+
 /* Your messages in omp's chat; Tern fills them with a gray wash. */
 .sf-card[data-role='omp.user'] > .sf-card-body {
 	background: var(--bg-5);
+}
+.sf-card[data-role='omp.user'] .md code.copyable {
+	background: var(--tv-bg);
 }
