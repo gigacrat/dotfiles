@@ -83,6 +83,20 @@ rules it would otherwise treat as always-apply. `disabledExtensions` in its
 `config.yml` turns off user-level `AGENTS.md` files to prevent that.
 Project-level `AGENTS.md` files still load.
 
+### `claude`
+
+| File | Why it's tracked |
+|------|------------------|
+| `.config/systemd/user/claude-login-refresh.service` | Renews Claude Code's access token once it lapses, so the Omarchy agents panel keeps reading live limits |
+| `.config/systemd/user/claude-login-refresh.timer` | Runs the service every 10 minutes |
+
+After stowing, enable the timer:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now claude-login-refresh.timer
+```
+
 ### `hypr`
 
 | File | Why it's tracked |

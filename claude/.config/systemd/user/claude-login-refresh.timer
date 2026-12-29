@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep the Claude Code access token fresh
+
+[Timer]
+OnStartupSec=1min
+OnCalendar=*:0/10
+
+[Install]
+WantedBy=timers.target

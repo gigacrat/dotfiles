@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh the Claude Code access token
+
+[Service]
+Type=oneshot
+# Claude Code renews its own token as it starts, and /usage asks no model.
+ExecCondition=/usr/bin/jq -e '.claudeAiOauth.expiresAt / 1000 < now + 300' %h/.claude/.credentials.json
+WorkingDirectory=%t
+ExecStart=/usr/bin/claude -p /usage --no-session-persistence
+ExecStartPost=-/usr/bin/omarchy agent usage update --force --limits-only claude
+TimeoutStartSec=90
