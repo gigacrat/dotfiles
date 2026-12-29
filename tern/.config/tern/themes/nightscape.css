@@ -132,6 +132,12 @@
 	background: var(--bg-5);
 }
 
+/* Letters matching the tab filter, in Neovim's Search colors. */
+#sidebar .nav-row mark {
+	background: #432b02;
+	color: #feb001;
+}
+
 /* Your messages in omp's chat; Tern fills them with a gray wash. */
 .sf-card[data-role='omp.user'] > .sf-card-body {
 	background: var(--bg-5);
