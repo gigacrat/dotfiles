@@ -5,8 +5,8 @@ local AGENTS = { "claude", "codex", "omp", "hermes", "gemini", "copilot", "curso
 -- `data-st` of a pane's icon and the color of its bar. With several agents in
 -- a tab, the later entry wins.
 local STATES = {
-	{ "done", "--ok" },
-	{ "working", "--live" },
+	{ "done", "--accent" },
+	{ "working", "--ansi4" },
 	{ "failed", "--bad" },
 	{ "waiting", "--warn" },
 }
@@ -31,7 +31,7 @@ local function agent_css(): string
 	local agent = AGENT
 	-- Built up in order: the later state rules override the earlier ones.
 	local rules = {
-		`{ROW}:has({agent})::before \{ {BAR} background: var(--agent-bar, var(--accent)); }`,
+		`{ROW}:has({agent})::before \{ {BAR} background: var(--agent-bar, var(--ok)); }`,
 		`{ROW} {agent}::after \{ display: none; }`,
 	}
 	for _, state in STATES do
