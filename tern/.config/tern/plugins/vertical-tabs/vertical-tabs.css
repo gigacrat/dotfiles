@@ -72,3 +72,11 @@ html.tabs-v #sidebar .tn-vt .nav-row .tn-dk-g {
 html.tabs-v #sidebar .tn-vt .nav-row .tn-dk {
 	--dk: 36px;
 }
+
+/* Tern sizes a tile's card (the svg behind its glyph) with an inline style.
+   In Tern 1.0.7 the card is sometimes drawn at about 16px, in the tile's
+   top-left corner, until a later redraw. */
+html.tabs-v #sidebar .tn-vt .nav-row .tn-dk-c > .ico {
+	width: 100% !important;
+	height: 100% !important;
+}
