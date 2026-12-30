@@ -310,9 +310,36 @@
 	--fill-2: var(--ns-2);
 	--fill-3: var(--ns-3);
 }
-/* A switch that is off, a clear step below one that is on */
-.pf-sw {
-	--fill-4: var(--ns-3);
+/* Switches, checkboxes and radio buttons are green when on, like finished tasks,
+   with a black tick or dot. */
+:is(.pf-sw, .sf-switch, .ed-dt-v .sw, .ed-dr-switch .sw, .cbx, .ki-cb,
+    .sf-el[aria-checked], .q-mark, .ed-dt-row .cb, .bd-ck,
+    .sf-list[data-role='omp.ask.options'] .sf-item) {
+	--accent-fill: var(--ns-green);
+	--accent-fill-hover: var(--ns-bright-green);
+}
+:is(.pf-sw, .sf-switch, .ed-dt-v .sw, .ed-dr-switch .sw) {
+	--fill-4: var(--ns-5); /* off */
+}
+:is(.cbx-box, .ki-cb .ico, .q-pip, .q-mark .ico, .ed-dt-row .cb .ico),
+.sf-el[aria-checked]::after {
+	color: var(--ns-black);
+}
+.ed-dt-row .cb .ico { stroke: var(--ns-black); }
+.bd-card.done .bd-ck, .bd-sheet.done .bd-sh-top .bd-ck, .bd-sub.done .bd-ck,
+.sf-list[data-role='omp.ask.options'] .sf-item[data-tone] .sf-item-ic {
+	color: var(--ns-black);
+}
+/* omp's questions draw the dot of a radio button in white. */
+.sf-list[data-role='omp.ask.options']
+	.sf-item:is([data-tone='accent'], [data-tone='success']):not([data-role$='.check'])::before {
+	background: radial-gradient(circle, var(--ns-black) 0 2.5px, var(--ns-green) 3px);
+}
+
+/* A progress mark without text can take the accent itself, which is too bright
+   for the white text of the other fills. */
+.sf-col[data-role='omp.mcpAdd.phase'] {
+	--accent-fill: var(--accent);
 }
 
 /* Sidebar */
