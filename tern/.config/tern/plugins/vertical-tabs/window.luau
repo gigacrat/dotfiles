@@ -89,7 +89,7 @@ tern.timer(0, function(cx)
 	end
 end)
 
--- A grey bar on a tab row with a hibernated pane, unless an agent in another
+-- A faint bar on a tab row with a hibernated pane, unless an agent in another
 -- of its panes has a status to show. A hibernated pane's icon reads as a
 -- shell's, and neither events nor the plugin API report hibernation, so the
 -- daemon is polled. `tern inspect` lists the panes of every window on this
@@ -104,7 +104,7 @@ local function poll_hibernated()
 			for _, pane in tern.json.decode(result.stdout).panes do
 				if pane.hibernated then
 					local id = string.format("%.0f", pane.pane)
-					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: #6e7681; }`)
+					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: var(--t4); }`)
 				end
 			end
 			local source = table.concat(rules, "\n")

@@ -30,12 +30,11 @@ html.tabs-v #sidebar .tn-vt .nav-row .vtx::after {
 	-stencil-ellipsis-at: path;
 	font-size: 0.85em;
 	font-weight: normal;
-	color: var(--t3);
+	color: var(--t4);
 }
 
-/* The open tab: an accent tint and outline. */
+/* The open tab: an accent outline around the theme's selection color. */
 html.tabs-v #sidebar .tn-vt .nav-row.on {
-	background: color-mix(in srgb, var(--accent) 13%, transparent);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 html.tabs-v #sidebar .tn-vt .nav-row.on .lbl {
@@ -46,7 +45,7 @@ html.tabs-v #sidebar .tn-vt .nav-row.on .lbl {
 html.tabs-v #sidebar .tn-vt .nav-group + .nav-group {
 	margin-top: 6px;
 	padding-top: 6px;
-	border-top: 1px solid color-mix(in srgb, var(--t1) 12%, transparent);
+	border-top: 1px solid var(--l1);
 }
 
 /* No keyboard-shortcut hint on tab rows. */

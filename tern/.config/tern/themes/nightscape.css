@@ -284,9 +284,6 @@
 #sidebar .tn-vt-find {
 	background: var(--ns-1);
 }
-html.tabs-v #sidebar .tn-vt .nav-group + .nav-group {
-	border-top-color: var(--ns-3);
-}
 
 /* The open tab in the horizontal tab bar */
 #tabbar .tt.on {
