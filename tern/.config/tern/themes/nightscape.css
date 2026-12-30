@@ -277,8 +277,14 @@
 #sidebar .nav-row:hover {
 	color: var(--ns-white);
 }
+/* Softer than Tern's hover, which is too close to the open tab's background. */
+#sidebar .nav-row:hover:not(.on, :active) {
+	background: var(--fill-1);
+}
+/* The selection colors of Omarchy's menu. Step 3, the usual selection, leaves
+   too little contrast for the directory that vertical-tabs adds. */
 #sidebar .nav-row.on {
-	background: var(--ns-3);
+	background: var(--ns-2);
 	color: var(--accent);
 }
 #sidebar .tn-vt-find {
