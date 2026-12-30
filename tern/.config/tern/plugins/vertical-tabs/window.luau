@@ -104,7 +104,7 @@ local function poll_hibernated()
 			for _, pane in tern.json.decode(result.stdout).panes do
 				if pane.hibernated then
 					local id = string.format("%.0f", pane.pane)
-					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: var(--t4); }`)
+					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: var(--l2); }`)
 				end
 			end
 			local source = table.concat(rules, "\n")
