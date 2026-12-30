@@ -91,23 +91,29 @@ end)
 
 -- A faint bar on a tab row with a hibernated pane, unless an agent in another
 -- of its panes has a status to show. A hibernated pane's icon reads as a
--- shell's, and neither events nor the plugin API report hibernation, so the
--- daemon is polled. `tern inspect` lists the panes of every window on this
--- machine; panes on remote hosts aren't covered.
+-- shell's until its tab is opened, then as its agent's although the pane wakes
+-- only on input. A working agent is awake even if the last poll says otherwise.
+-- Neither events nor the plugin API report hibernation, so the daemon is
+-- polled. `tern inspect` lists the panes of every window on this machine;
+-- panes on remote hosts aren't covered.
 local POLL_MS = 3000
 local installed_hibernated = ""
 
 local function poll_hibernated()
 	tern.process.run({ "tern", "inspect", "--json" }, { timeout_ms = 2000 }, function(result)
 		if result.status == 0 then
-			local rules: { string } = {}
+			local keys: { string } = {}
 			for _, pane in tern.json.decode(result.stdout).panes do
 				if pane.hibernated then
-					local id = string.format("%.0f", pane.pane)
-					table.insert(rules, `{ROW}:not(:has({AGENT})):has(.tn-dk-c[data-pane='{id}'])::before \{ {BAR} background: var(--l2); }`)
+					table.insert(keys, string.format("[data-pane='%.0f']", pane.pane))
 				end
 			end
-			local source = table.concat(rules, "\n")
+			local source = ""
+			if #keys > 0 then
+				local asleep = `:is({table.concat(keys, ", ")})`
+				local awake_agent = `{AGENT}:is(:not({asleep}), [data-st='working'])`
+				source = `{ROW}:has(.tn-dk-c{asleep}):not(:has({awake_agent}))::before \{ {BAR} background: var(--l2); }`
+			end
 			if source ~= installed_hibernated then
 				installed_hibernated = source
 				tern.css("hibernated", source)
