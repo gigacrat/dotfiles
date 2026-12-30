@@ -1,6 +1,7 @@
 /*
  * Nightscape for Tern. The palette and the role of each color are documented
- * in the README of https://github.com/gigacrat/omarchy-nightscape-theme.
+ * in the README of https://github.com/gigacrat/omarchy-nightscape-theme. Only
+ * layers that dim or overlay content are transparent; the rest is solid.
  *
  * Without an @import, a theme builds on Titanium: every color Titanium sets
  * and this file doesn't would show through.
@@ -58,16 +59,21 @@
 	--bg-5: var(--ns-2); /* raised and hovered cards */
 	--bg-6: var(--ns-2); /* popovers and sheets */
 	--fog: var(--ns-2);
-	--glass-tint: var(--ns-2);
+	--composer-face: var(--ns-2);
+	--topbar-bg: var(--ns-black);
+	/* Without these, popovers are glass and blend with what is behind them. */
+	--pop-filter: none;
+	--pop-fill: var(--ns-2);
+	--modal-filter: none;
+	--modal-fill: var(--ns-2);
 	--dim: rgb(from var(--ns-black) r g b / 55%);
 	--modal-dim: rgb(from var(--ns-black) r g b / 55%);
 
-	/* Translucent, so that a control stands out on every surface. On the main
-	   background these come out close to steps 2, 3 and 4. */
-	--fill-1: rgb(from var(--ns-5) r g b / 12%);
-	--fill-2: rgb(from var(--ns-5) r g b / 25%);
-	--fill-3: rgb(from var(--ns-5) r g b / 50%);
-	--fill-4: rgb(from var(--ns-5) r g b / 75%);
+	/* Controls, for the main background; raised surfaces change them below */
+	--fill-1: var(--ns-black); /* recessed */
+	--fill-2: var(--ns-2);
+	--fill-3: var(--ns-3); /* hovered */
+	--fill-4: var(--ns-4); /* pressed */
 
 	/* Selection */
 	--tv-sel: var(--ns-3);
@@ -100,25 +106,35 @@
 	--glass-l1: var(--l1);
 	--glass-l2: var(--l2);
 
-	/* Accent and status. The fills carry white text, so they are darker. */
+	/* Accent and status. The fills carry white text, so they are dark. */
 	--accent: var(--ns-cyan);
 	--accent-ink: var(--ns-cyan);
 	--accent-fill: var(--ns-6);
+	--accent-fill-hover: var(--ns-5);
+	--accent-fill-press: var(--ns-4);
+	--accent-tint: var(--ns-3);
+	--accent-tint-strong: var(--ns-4);
+	--accent-border: var(--ns-5);
 	--a1: var(--ns-cyan);
 	--a2: var(--ns-cyan);
 	--grad-ink: var(--ns-black);
+	--tn-grad-face: linear-gradient(transparent, transparent);
 	--ok: var(--ns-green);
-	--ok-fill: oklch(from var(--ns-green) 0.5 calc(c * 0.6) h);
+	--ok-ink: var(--ns-green);
+	--ok-fill: var(--ns-green-bg);
 	--ok-tint: var(--ns-green-bg);
 	--warn: var(--ns-yellow);
 	--warn-mark: var(--ns-yellow);
-	--warn-fill: oklch(from var(--ns-yellow) 0.5 calc(c * 0.6) h);
+	--warn-ink: var(--ns-yellow);
+	--warn-fill: var(--ns-yellow-bg);
 	--warn-tint: var(--ns-yellow-bg);
 	--bad: var(--ns-red);
-	--bad-fill: oklch(from var(--ns-red) 0.5 c h);
+	--bad-ink: var(--ns-red);
+	--bad-fill: var(--ns-red-bg);
 	--bad-tint: var(--ns-red-bg);
 	--live: var(--ns-violet);
-	--live-fill: oklch(from var(--ns-violet) 0.5 c h);
+	--live-ink: var(--ns-violet);
+	--live-fill: var(--ns-4);
 	--ink-pen: var(--ns-orange);
 	--tn-glow-near: var(--ns-bright-cyan);
 	--tn-glow-mid: var(--ns-bright-blue);
@@ -211,6 +227,14 @@
 	--ed-num: var(--ns-7);
 	--ed-num-cur: var(--ns-sand);
 	--ed-caret: var(--ns-12);
+	--ed-occur: var(--ns-2);
+	--ed-inlay-fg: var(--ns-7);
+	--ed-inlay-bg: var(--ns-2);
+	--ed-fold: var(--ns-7);
+	--ed-ruler: var(--ns-3);
+	--ed-blame: var(--ns-6);
+	--ed-blame-gutter: var(--ns-7);
+	--ed-blame-old: var(--ns-5);
 
 	/* Diagrams */
 	--fig-c1: var(--ns-cyan);
@@ -263,11 +287,32 @@
 .tk-escape { color: var(--tk-escape); }
 .tk-tag { color: var(--tk-tag); }
 
-/* Popovers and dialogs set their own color for the current row. */
+/* Raised surfaces are step 2, so controls on them are a step lighter. The first
+   two lines set their own fields and rows in Tern. */
 :is(.pop, .cmpl, .cmdk, .pf.sheet, .modal, .mdl, .pk-sheet, .sf-ov-card,
-    .sf-prefs.sf-window, .tn-ql, .dialog) {
+    .sf-prefs.sf-window, .tn-ql, .dialog,
+    .toast, .find-bar, .ps-bar, .ps-card, .tn-ib, .tb-in, .tn-crumbs,
+    .kit-menu, .tpp-menu, .pp-pop, .lsp-pop, .ed-info, .ed-hunk, .ed-diag,
+    .ed-peek, .sf-hovercard, .sf-menu-pop, .sf-nav-pop, .sf-date-pop,
+    .sf-ck-pop, .sf-block-bar, .sf-col[data-role^='omp.overlay.'],
+    .sf-col[data-role^='omp.editor'], .sf-card[data-role='omp.user']) {
+	--fill-1: var(--ns-1);
+	--fill-2: var(--ns-3);
+	--fill-3: var(--ns-4);
+	--fill-4: var(--ns-5);
+	--bg-1: var(--ns-black);
 	--row-cur: var(--ns-3);
 	--row-press: var(--ns-4);
+}
+
+/* The list of sections in Settings is recessed to step 1. */
+.pf-nav {
+	--fill-2: var(--ns-2);
+	--fill-3: var(--ns-3);
+}
+/* A switch that is off, a clear step below one that is on */
+.pf-sw {
+	--fill-4: var(--ns-3);
 }
 
 /* Sidebar */
@@ -276,10 +321,6 @@
 }
 #sidebar .nav-row:hover {
 	color: var(--ns-white);
-}
-/* Softer than Tern's hover, which is too close to the open tab's background. */
-#sidebar .nav-row:hover:not(.on, :active) {
-	background: var(--fill-1);
 }
 /* The selection colors of Omarchy's menu. Step 3, the usual selection, leaves
    too little contrast for the directory that vertical-tabs adds. */
