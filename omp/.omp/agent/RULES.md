@@ -53,7 +53,7 @@ conflict, and refactor existing code only when asked.
 - Commit directly to the checked-out branch, including `main`/`master`. Do not
   create a branch unless I ask.
 - Exception: before committing to a repo's default branch, check `git log` for
-  authors other than `gigacrat <gigacrat@proton.me>` and check for open PRs. If
+  author names other than `git config user.name` and check for open PRs. If
   either exists, ask first.
 - Never amend, rebase or force-push commits that are already pushed unless I
   ask.
