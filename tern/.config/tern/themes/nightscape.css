@@ -1,147 +1,396 @@
 /*
- * Nightscape — matches the omarchy-nightscape-theme system theme
- * (see ~/Projects/omarchy-nightscape-theme/colors.toml)
+ * Nightscape for Tern. The palette and the role of each color are documented
+ * in the README of https://github.com/gigacrat/omarchy-nightscape-theme.
  *
- * No @import and no `color-scheme` declaration: a Tern CSS theme is dark
- * by default under those conditions (per the themes guide), and setting
- * `color-scheme` here currently crashes Tern at boot — see
+ * Without an @import, a theme builds on Titanium: every color Titanium sets
+ * and this file doesn't would show through.
+ *
+ * Don't declare `color-scheme`: Tern has crashed at boot on it, with
  * `register_property for -stencil-progress after the property table froze`.
+ * A theme without one is dark.
  */
 
 :root {
-	/* interface */
-	--bg-1: #010a14; /* text fields */
-	--bg-2: #030a11; /* window chrome: the dark behind --tv-bg */
-	--bg-4: #030a11; /* cards: code, tool output, tables */
-	--bg-5: #022439; /* raised and hovered cards */
-	--bg-6: #022439; /* opaque popovers and sheets */
-	--ink: #dae7f1;
-	--t1: #dae7f1;
-	--t2: #c2d4e2;
-	--t3: #5886a7;
-	--t4: #2a6286;
+	/* Palette. The roles below only refer to these. */
+	--ns-black: #030A11;
+	--ns-1: #01111D;
+	--ns-2: #012235;
+	--ns-3: #00334F;
+	--ns-4: #034669;
+	--ns-5: #125A82;
+	--ns-6: #256E9A;
+	--ns-7: #3C82B0;
+	--ns-8: #5697C3;
+	--ns-9: #73ACD5;
+	--ns-10: #91C1E4;
+	--ns-11: #B2D6F1;
+	--ns-12: #D3EBFD;
+	--ns-white: #E5F3FE;
 
-	--accent: #00aeff;
-	--ok: #00c27f;
-	--bad: #f97378;
-	--warn: #d89500;
-	--live: #b488fa; /* violet */
+	--ns-red: #F97378;
+	--ns-orange: #F38034;
+	--ns-yellow: #D89500;
+	--ns-green: #00C27F;
+	--ns-teal: #00C1A7;
+	--ns-cyan: #00AEFF;
+	--ns-blue: #4974FF;
+	--ns-violet: #B488FA;
+	--ns-magenta: #E576C3;
+	--ns-bright-red: #FFADAC;
+	--ns-bright-yellow: #E7BF7C;
+	--ns-bright-green: #8CDAB1;
+	--ns-bright-cyan: #8ACFFF;
+	--ns-bright-blue: #7C9BFF;
+	--ns-bright-magenta: #F1AEDA;
+	--ns-sand: #E6C48C;
 
-	/* terminal */
-	--tv-bg: #01111d;
-	--tv-fg: #dae7f1;
-	--tv-cur: #00aeff;
-	--tv-cur-ink: #00050b;
+	--ns-search: #FEB001;
+	--ns-search-bg: #432B02;
+	--ns-red-bg: #321717;
+	--ns-yellow-bg: #2B1E05;
+	--ns-green-bg: #0A2619;
 
-	--ansi0: #010a14;
-	--ansi1: #f97378;
-	--ansi2: #00c27f;
-	--ansi3: #d89500;
-	--ansi4: #5882fe;
-	--ansi5: #e576c3;
-	--ansi6: #00aeff;
-	--ansi7: #c2d4e2;
-	--ansi8: #5886a7;
-	--ansi9: #ffadac;
-	--ansi10: #8cdab1;
-	--ansi11: #e7bf7c;
-	--ansi12: #7c9bff;
-	--ansi13: #f1aeda;
-	--ansi14: #8acfff;
-	--ansi15: #f0f8fe;
+	/* Surfaces: panels are recessed, floating things are raised */
+	--bg-1: var(--ns-black); /* text fields */
+	--bg-2: var(--ns-black); /* sidebar and window chrome */
+	--tn-bg-2: var(--ns-black);
+	--bg-4: var(--ns-black); /* cards: code, tool output */
+	--bg-5: var(--ns-2); /* raised and hovered cards */
+	--bg-6: var(--ns-2); /* popovers and sheets */
+	--fog: var(--ns-2);
+	--glass-tint: var(--ns-2);
+	--dim: rgb(from var(--ns-black) r g b / 55%);
+	--modal-dim: rgb(from var(--ns-black) r g b / 55%);
 
-	/* omp chat tokens */
-	--omp-accent: #00aeff;
-	--omp-success: #00c27f;
-	--omp-warning: #d89500;
-	--omp-error: #f97378;
-	--omp-muted: #5886a7;
-	--omp-dim: #2a6286;
+	/* Translucent, so that a control stands out on every surface. On the main
+	   background these come out close to steps 2, 3 and 4. */
+	--fill-1: rgb(from var(--ns-5) r g b / 12%);
+	--fill-2: rgb(from var(--ns-5) r g b / 25%);
+	--fill-3: rgb(from var(--ns-5) r g b / 50%);
+	--fill-4: rgb(from var(--ns-5) r g b / 75%);
 
-	--omp-mdHeading: #b488fa;
-	--omp-mdLink: #00aeff;
-	--omp-mdLinkUrl: #5886a7;
-	--omp-mdCode: #00c1a7;
-	--omp-mdQuote: #5886a7;
-	--omp-mdQuoteBorder: #2a6286;
-	--omp-mdListBullet: #2a6286;
-	--omp-mdHr: #2a6286;
+	/* Selection */
+	--tv-sel: var(--ns-3);
+	--tv-sel-a: var(--ns-3);
+	--tv-sel-b: var(--ns-3);
+	--tn-sel: var(--ns-3);
+	--tn-selection-face: var(--ns-3);
+	--row-cur: var(--ns-3);
+	--row-press: var(--ns-4);
+	--sel-bg: var(--ns-3);
 
-	--omp-syntaxKeyword: #b488fa;
-	--omp-syntaxFunction: #7c9bff;
-	--omp-syntaxString: #00c27f;
-	--omp-syntaxNumber: #f38034;
-	--omp-syntaxConstant: #e7bf7c;
-	--omp-syntaxComment: #5886a7;
-	--omp-syntaxType: #00aeff;
-	--omp-syntaxProperty: #c2d4e2;
-	--omp-syntaxVariable: #dae7f1;
-	--omp-syntaxOperator: #e576c3;
-	--omp-syntaxTag: #f97378;
-	--omp-syntaxEscape: #8cdab1;
-	--omp-syntaxDoc: #00c1a7;
-	--omp-syntaxMacro: #e576c3;
-	--omp-syntaxPunctuation: #c2d4e2;
+	/* Lines: structure is quiet, controls are a step stronger */
+	--l1: var(--ns-3); /* dividers, card rings */
+	--l2: var(--ns-4); /* borders */
+	--l3: var(--ns-5); /* hovered and strong borders */
+	--l4: var(--ns-6); /* checkboxes, strongest lines */
+	--pop-edge: var(--ns-4);
+	--rail: var(--ns-5);
+	--grid-dot: var(--ns-3);
 
-	--omp-toolTitle: #00aeff;
-	--omp-toolDiffAdded: #00c27f;
-	--omp-toolDiffRemoved: #f97378;
-	--omp-thinkingText: #5886a7;
-	--omp-statusLineModel: #b488fa;
-	--omp-statusLinePath: #5882fe;
+	/* Text */
+	--t1: var(--ns-11);
+	--t2: var(--ns-9);
+	--t3: var(--ns-8);
+	--t4: var(--ns-7);
+	--glass-t1: var(--t1);
+	--glass-t2: var(--t2);
+	--glass-t3: var(--t3);
+	--glass-t4: var(--t4);
+	--glass-l1: var(--l1);
+	--glass-l2: var(--l2);
 
-	/* highlighted code (code/diff/md blocks) */
-	--tk-comment: #5886a7;
-	--tk-doc: #00c1a7;
-	--tk-keyword: #b488fa;
-	--tk-function: #7c9bff;
-	--tk-macro: #e576c3;
-	--tk-variable: #dae7f1;
-	--tk-property: #c2d4e2;
-	--tk-string: #00c27f;
-	--tk-escape: #8cdab1;
-	--tk-number: #f38034;
-	--tk-constant: #e7bf7c;
-	--tk-type: #00aeff;
-	--tk-tag: #f97378;
-	--tk-heading: #b488fa;
-	--tk-link: #8acfff;
-	--tk-operator: #e576c3;
-	--tk-punct: #c2d4e2;
-	--tk-inserted: #00c27f;
-	--tk-deleted: #f97378;
+	/* Accent and status. The fills carry white text, so they are darker. */
+	--accent: var(--ns-cyan);
+	--accent-ink: var(--ns-cyan);
+	--accent-fill: var(--ns-6);
+	--a1: var(--ns-cyan);
+	--a2: var(--ns-cyan);
+	--grad-ink: var(--ns-black);
+	--ok: var(--ns-green);
+	--ok-fill: oklch(from var(--ns-green) 0.5 calc(c * 0.6) h);
+	--ok-tint: var(--ns-green-bg);
+	--warn: var(--ns-yellow);
+	--warn-mark: var(--ns-yellow);
+	--warn-fill: oklch(from var(--ns-yellow) 0.5 calc(c * 0.6) h);
+	--warn-tint: var(--ns-yellow-bg);
+	--bad: var(--ns-red);
+	--bad-fill: oklch(from var(--ns-red) 0.5 c h);
+	--bad-tint: var(--ns-red-bg);
+	--live: var(--ns-violet);
+	--live-fill: oklch(from var(--ns-violet) 0.5 c h);
+	--ink-pen: var(--ns-orange);
+	--tn-glow-near: var(--ns-bright-cyan);
+	--tn-glow-mid: var(--ns-bright-blue);
+	--tn-glow-far: var(--ns-blue);
+
+	/* Terminal, with the ANSI colors Omarchy gives its other terminals */
+	--tv-bg: var(--ns-1);
+	--tv-fg: var(--ns-11);
+	--tv-cur: var(--ns-12);
+	--tv-cur-ink: var(--ns-1);
+	--ansi0: var(--ns-1);
+	--ansi1: var(--ns-red);
+	--ansi2: var(--ns-green);
+	--ansi3: var(--ns-yellow);
+	--ansi4: var(--ns-blue);
+	--ansi5: var(--ns-magenta);
+	--ansi6: var(--ns-cyan);
+	--ansi7: var(--ns-11);
+	--ansi8: var(--ns-6);
+	--ansi9: var(--ns-bright-red);
+	--ansi10: var(--ns-bright-green);
+	--ansi11: var(--ns-bright-yellow);
+	--ansi12: var(--ns-bright-blue);
+	--ansi13: var(--ns-bright-magenta);
+	--ansi14: var(--ns-bright-cyan);
+	--ansi15: var(--ns-12);
+
+	/* Search matches. These lie behind text that keeps its own color, so the
+	   current match is a wash of the search color. */
+	--tv-m1: var(--ns-search-bg);
+	--tv-m2: rgb(from var(--ns-search) r g b / 40%);
+	--tv-hit: var(--ns-search);
+
+	/* omp's chats */
+	--omp-accent: var(--ns-cyan);
+	--omp-success: var(--ns-green);
+	--omp-warning: var(--ns-yellow);
+	--omp-error: var(--ns-red);
+	--omp-muted: var(--ns-8);
+	--omp-dim: var(--ns-6);
+	--omp-border: var(--ns-4);
+	--omp-borderMuted: var(--ns-3);
+	--omp-borderAccent: var(--ns-cyan);
+	--omp-bashMode: var(--ns-green);
+	--omp-pythonMode: var(--ns-yellow);
+	--omp-btwMode: var(--ns-cyan);
+	--omp-customMessageLabel: var(--ns-sand);
+
+	--omp-mdHeading: var(--ns-magenta);
+	--omp-mdLink: var(--ns-cyan);
+	--omp-mdLinkUrl: var(--ns-5);
+	--omp-mdCode: var(--ns-teal);
+	--omp-mdCodeBlock: var(--ns-11);
+	--omp-mdCodeBlockBorder: var(--ns-3);
+	--omp-mdQuote: var(--ns-9);
+	--omp-mdQuoteBorder: var(--ns-6);
+	--omp-mdListBullet: var(--ns-6);
+	--omp-mdHr: var(--ns-4);
+
+	--omp-toolTitle: var(--ns-cyan);
+	--omp-toolOutput: var(--ns-8);
+	--omp-toolDiffAdded: var(--ns-green);
+	--omp-toolDiffRemoved: var(--ns-red);
+	--omp-toolDiffContext: var(--ns-9);
+
+	--omp-thinkingText: var(--ns-7);
+	--omp-thinkingOff: var(--ns-7);
+	--omp-thinkingMinimal: var(--ns-8);
+	--omp-thinkingLow: var(--ns-cyan);
+	--omp-thinkingMedium: var(--ns-bright-blue);
+	--omp-thinkingHigh: var(--ns-violet);
+	--omp-thinkingXhigh: var(--ns-magenta);
+	--omp-thinkingMax: var(--ns-orange);
+
+	--omp-statusLineModel: var(--ns-violet);
+	--omp-statusLinePath: var(--ns-bright-blue);
+	--omp-statusLineSep: var(--ns-5);
+	--omp-statusLineContext: var(--ns-9);
+	--omp-statusLineOutput: var(--ns-9);
+	--omp-statusLineCost: var(--ns-sand);
+	--omp-statusLineSpend: var(--ns-sand);
+	--omp-statusLineSubagents: var(--ns-cyan);
+	--omp-statusLineGitClean: var(--ns-green);
+	--omp-statusLineGitDirty: var(--ns-yellow);
+	--omp-statusLineStaged: var(--ns-green);
+	--omp-statusLineDirty: var(--ns-yellow);
+	--omp-statusLineUntracked: var(--ns-9);
+
+	/* Editor */
+	--ed-num: var(--ns-7);
+	--ed-num-cur: var(--ns-sand);
+	--ed-caret: var(--ns-12);
+
+	/* Diagrams */
+	--fig-c1: var(--ns-cyan);
+	--fig-c2: var(--ns-magenta);
+	--fig-c3: var(--ns-orange);
+	--fig-c4: var(--ns-green);
+	--fig-c5: var(--ns-violet);
+	--fig-c6: var(--ns-yellow);
 }
 
-/* Tab titles sit a step below the terminal's text so they don't compete with
-   it; the open tab takes the accent. */
+/* Code, in Neovim's syntax colors. The editor would otherwise fade them. */
+:root,
+.ed-body > .ed-code {
+	--ed-fg: var(--ns-11);
+	--tk-comment: var(--ns-6);
+	--tk-doc: var(--ns-6);
+	--tk-keyword: var(--ns-magenta);
+	--tk-function: var(--ns-blue);
+	--tk-macro: var(--ns-cyan);
+	--tk-variable: var(--ns-11);
+	--tk-property: var(--ns-cyan);
+	--tk-string: var(--ns-sand);
+	--tk-escape: var(--ns-violet);
+	--tk-number: var(--ns-orange);
+	--tk-constant: var(--ns-orange);
+	--tk-type: var(--ns-green);
+	--tk-tag: var(--ns-green);
+	--tk-heading: var(--ns-magenta);
+	--tk-link: var(--ns-cyan);
+	--tk-operator: var(--ns-11);
+	--tk-punct: var(--ns-9);
+	--tk-inserted: var(--ns-green);
+	--tk-deleted: var(--ns-red);
+}
+:root {
+	--omp-syntaxComment: var(--tk-comment);
+	--omp-syntaxKeyword: var(--tk-keyword);
+	--omp-syntaxFunction: var(--tk-function);
+	--omp-syntaxVariable: var(--tk-variable);
+	--omp-syntaxString: var(--tk-string);
+	--omp-syntaxNumber: var(--tk-number);
+	--omp-syntaxType: var(--tk-type);
+	--omp-syntaxOperator: var(--tk-operator);
+	--omp-syntaxPunctuation: var(--tk-punct);
+}
+/* omp has no token for these, so in its chats Tern draws them as variables,
+   functions, operators and keywords. */
+.tk-property { color: var(--tk-property); }
+.tk-macro { color: var(--tk-macro); }
+.tk-escape { color: var(--tk-escape); }
+.tk-tag { color: var(--tk-tag); }
+
+/* Popovers and dialogs set their own color for the current row. */
+:is(.pop, .cmpl, .cmdk, .pf.sheet, .modal, .mdl, .pk-sheet, .sf-ov-card,
+    .sf-prefs.sf-window, .tn-ql, .dialog) {
+	--row-cur: var(--ns-3);
+	--row-press: var(--ns-4);
+}
+
+/* Sidebar */
 #sidebar .nav-row {
-	color: #98b5cb;
+	color: var(--ns-10);
 }
 #sidebar .nav-row:hover {
-	color: var(--t2);
+	color: var(--ns-white);
 }
 #sidebar .nav-row.on {
+	background: var(--ns-3);
 	color: var(--accent);
 }
-
-/* Tern fills these with a gray wash. */
 #sidebar .tn-vt-find {
-	background: var(--tv-bg);
+	background: var(--ns-1);
 }
-.md code.copyable {
-	background: var(--bg-5);
-}
-
-/* Letters matching the tab filter, in Neovim's Search colors. */
-#sidebar .nav-row mark {
-	background: #432b02;
-	color: #feb001;
+html.tabs-v #sidebar .tn-vt .nav-group + .nav-group {
+	border-top-color: var(--ns-3);
 }
 
-/* Your messages in omp's chat; Tern fills them with a gray wash. */
+/* The open tab in the horizontal tab bar */
+#tabbar .tt.on {
+	color: var(--ns-12);
+}
+
+/* Tern outlines panes in --l3, which is too strong for a line that's always on
+   screen. */
+html:is(.lay-tiles, .dense-islands) .tn-stage .tn-pane:not(.pip, .glimpse) {
+	--tn-card-edge: 0 0 0 1px var(--l1), 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+/* Letters that match a filter or search, in Neovim's Search colors */
+mark,
+.ps-mark {
+	background: var(--ns-search-bg);
+	color: var(--ns-search);
+}
+
+/* Markdown. Bold and italic keep the heading's color inside a heading. */
+.md strong { color: var(--ns-sand); }
+.md em { color: var(--ns-bright-blue); }
+.md :is(strong em, em strong) { color: var(--ns-bright-magenta); }
+.md h1 { color: var(--ns-blue); }
+.md h2 { color: var(--ns-magenta); }
+.md h3 { color: var(--ns-orange); }
+.md h4 { color: var(--ns-green); }
+.md h4.h5 { color: var(--ns-violet); }
+.md h4.h6 { color: var(--ns-yellow); }
+.md :is(h1, h2, h3, h4) :is(strong, em) { color: inherit; }
+
+.md a:hover { color: var(--ns-bright-cyan); }
+.md ol li::marker { color: var(--ns-6); }
+.md hr { background: var(--ns-4); }
+.md blockquote {
+	border-left-color: var(--ns-6);
+	color: var(--ns-9);
+}
+.md :not(pre) > code {
+	background: var(--ns-2);
+	color: var(--ns-teal);
+}
+
+/* Tasks */
+.md .cb.on {
+	background: var(--ns-green);
+}
+.md .cb.on .ico {
+	stroke: var(--ns-black);
+}
+.md li.done .li-t {
+	color: var(--ns-7);
+	text-decoration-color: var(--ns-5);
+}
+
+/* Tables lie on the page, with a raised header. */
+.md .tbl { background: none; }
+.md th {
+	background: var(--ns-2);
+	color: var(--ns-12);
+}
+
+/* Callouts: a solid surface with the color on the edge. Kinds that ask for
+   attention also tint the surface. */
+.md .callout {
+	padding: 8px 12px;
+	border-left: 3px solid var(--co-tone);
+	border-radius: 4px;
+	background: var(--ns-2);
+}
+.md .callout.insight { --co-tone: var(--ns-violet); }
+.md .callout.warning { background: var(--ns-yellow-bg); }
+.md .callout.caution { background: var(--ns-red-bg); }
+
+/* Quiet text in chats and blocks. It lies on the darkest surfaces, so it can go
+   a step darker than on popovers and selections. */
+.sf-main {
+	--t3: var(--ns-7);
+	--t4: var(--ns-6);
+}
+/* Tool calls sit below the reply. */
+:is(.sf-tool-head, .sf-card[data-role^='omp.tool'] > .sf-card-head) {
+	--t1: var(--ns-8);
+	--t2: var(--ns-7);
+}
+/* Command output is a terminal grid, which otherwise takes the terminal's text
+   color. */
+.sf-tool-body .sf-ansi {
+	--tv-fg: var(--omp-toolOutput);
+}
+/* Emphasis and headings in thinking fade with it. */
+.sf-region [data-role^='omp.think'] .md :is(strong, em, h1, h2, h3, h4) {
+	color: inherit;
+}
+/* The directory in the prompt box stands out from its parents. */
+.sf-place-leaf { color: var(--ns-10); }
+:is(.sf-place-dir, .sf-place-sep) { color: var(--ns-6); }
+
+/* Your messages in omp's chat */
 .sf-card[data-role='omp.user'] > .sf-card-body {
-	background: var(--bg-5);
+	background: var(--ns-2);
 }
-.sf-card[data-role='omp.user'] .md code.copyable {
-	background: var(--tv-bg);
+
+/* Inline code on a raised surface is recessed instead. */
+:is(.md .callout, .sf-card[data-role='omp.user'] .md) :not(pre) > code {
+	background: var(--ns-black);
 }
