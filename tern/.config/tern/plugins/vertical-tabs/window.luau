@@ -131,7 +131,7 @@ poll_hibernated()
 -- restarts.
 local COLLAPSED_CSS = [=[
 html.tabs-v { --vt-w: 68px; }
-html.tabs-v #sidebar .tn-vt .nav-row > :not(.tn-dk),
+html.tabs-v #sidebar .tn-vt .nav-row > :not(.tn-tab-icon),
 html.tabs-v #sidebar .tn-vt .nav-head,
 html.tabs-v #sidebar .tn-vt-find,
 html.tabs-v #tabbar .tn-session-tab .nm,
