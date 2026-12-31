@@ -400,6 +400,14 @@ mark,
 	background: var(--ns-2);
 	color: var(--ns-teal);
 }
+/* Code blocks and diffs have a border, as in Obsidian. Tern's own ring is an
+   inset shadow, which the backgrounds of added and removed lines paint over.
+   Its chat styles set that shadow with stronger selectors. The console chat
+   style draws code as plain text, so it stays unboxed. */
+.md :is(.code, .md-diff):not(.sf-chat-console *) {
+	border: 1px solid var(--l2);
+	box-shadow: none !important;
+}
 
 /* Tasks */
 .md .cb.on {
