@@ -136,6 +136,7 @@ html.tabs-v { --vt-w: 68px; }
 html.tabs-v #sidebar .tn-vt .nav-row > :not(.tn-tab-icon),
 html.tabs-v #sidebar .tn-vt .nav-head,
 html.tabs-v #sidebar .tn-vt-find,
+html.tabs-v #sidebar > .tn-up > .lbl,
 html.tabs-v #tabbar .tn-session-tab .nm,
 html.tabs-v #tabbar .tn-peers,
 html.tabs-v #tabbar .tb-files,
@@ -148,6 +149,14 @@ html.tabs-v #sidebar .tn-vt .nav-row {
 	padding: 0;
 	gap: 0;
 	justify-content: center;
+}
+/* Tern insets the update button 4px further than the tab rows, so it is that
+   much narrower on each side to share their center. */
+html.tabs-v #sidebar > .tn-up {
+	justify-content: center;
+	width: 44px;
+	padding: 0;
+	gap: 0;
 }
 /* The session switcher and new-tab button share the rail's width; the account
    avatar, hidden above, leaves no room for a third. */
