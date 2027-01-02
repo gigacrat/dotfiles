@@ -96,10 +96,13 @@ end)
 -- Neither events nor the plugin API report hibernation, so the daemon is
 -- polled. `tern inspect` lists the panes of every window on this machine;
 -- panes on remote hosts aren't covered.
+-- Starting the process blocks the UI thread and can overrun the call's budget,
+-- so no poll runs during load, and each one schedules the next before it.
 local POLL_MS = 3000
 local installed_hibernated = ""
 
 local function poll_hibernated()
+	tern.timer(POLL_MS, poll_hibernated)
 	tern.process.run({ "tern", "inspect", "--json" }, { timeout_ms = 2000 }, function(result)
 		if result.status == 0 then
 			local keys: { string } = {}
@@ -119,11 +122,10 @@ local function poll_hibernated()
 				tern.css("hibernated", source)
 			end
 		end
-		tern.timer(POLL_MS, poll_hibernated)
 	end)
 end
 
-poll_hibernated()
+tern.timer(POLL_MS, poll_hibernated)
 
 -- Collapsed mode: the tab list shrinks to a rail of icons. The rules live in
 -- a sheet that is installed only while collapsed, since a style sheet can't
